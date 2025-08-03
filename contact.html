@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Contact Me</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: #11131a;
+        color: #fff;
+        min-height: 100vh;
+      }
+      /* NAVIGATION */
+      header {
+        width: 100vw;
+        background: #1100ff;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 6px #0002;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0.7rem 1.5rem;
+        position: relative;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        height: 40px;
+      }
+      .logo img {
+        height: 38px;
+        width: auto;
+        display: block;
+      }
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2.2rem;
+        transition: all 0.3s;
+      }
+      .nav-links li a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1rem;
+        transition: color 0.2s;
+      }
+      .nav-links li a:hover {
+        color: #d5ff00;
+      }
+      .menu-toggle {
+        display: none;
+        font-size: 2rem;
+        background: none;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        margin-left: 1rem;
+      }
+
+      /* CONTACT FLEX LAYOUT */
+      main {
+        margin-top: 78px; /* header height */
+        width: 100vw;
+        min-height: calc(100vh - 78px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .contact-wrap {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 10%;
+        max-width: 1200px;
+        gap: 2rem;
+        min-height: 70vh;
+      }
+      .contact-form {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1.2rem;
+        min-width: 290px;
+        max-width: 430px;
+        background: none;
+      }
+      .contact-form label {
+        font-size: 1rem;
+        color: #d5d8e6;
+        margin-bottom: 0.25rem;
+      }
+      .contact-form input,
+      .contact-form textarea {
+        background: #181c29;
+        color: #fff;
+        border: none;
+        border-radius: 7px;
+        font-size: 1.1rem;
+        padding: 0.9rem;
+        outline: none;
+        width: 100%;
+        margin-bottom: 0.4rem;
+      }
+      .contact-form textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+      .contact-form button {
+        background: #1100ff;
+        color: #fff;
+        border: none;
+        padding: 0.9rem 0;
+        font-size: 1.08rem;
+        font-weight: bold;
+        border-radius: 7px;
+        cursor: pointer;
+        margin-top: 0.2rem;
+        transition: background 0.2s;
+      }
+      .contact-form button:hover {
+        background: #0c0081;
+      }
+
+      /* RIGHT 3D */
+      .contact-3d {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 290px;
+        position: relative;
+      }
+      .photo-3d-wrap {
+        width: 400px;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 1600px;
+        position: relative;
+      }
+      .photo-circle {
+        width: 185px;
+        height: 185px;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow: 0 6px 32px #000b;
+        background: #26273a;
+        border: 3px solid #191a23;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        /* Removed spinning animation! */
+      }
+      .photo-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* 3D Text Ring - BIGGER, MORE SPACING */
+      .text-ring {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 370px;
+        height: 370px;
+        transform-style: preserve-3d;
+        transform: translate(-50%, -50%) rotateY(0deg);
+        z-index: 3; /* Higher z-index than .photo-circle for front pass */
+        pointer-events: none;
+      }
+      .text-ring span {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        font-size: 1.4rem;
+        color: #d5ff00;
+        font-weight: bold;
+        text-shadow: 0 1px 6px #000b;
+        letter-spacing: 0.23em; /* ADDED spacing */
+        white-space: pre;
+        transform-origin: 0 160px;
+        user-select: none;
+        pointer-events: none;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .contact-wrap {
+          gap: 1.2rem;
+          min-height: unset;
+        }
+      }
+      @media (max-width: 650px) {
+        .contact-wrap {
+          min-height: calc(
+            100vh - 60px
+          ); /* makes sure content sits vertically central on short screens */
+        }
+        .contact-3d {
+          width: 100vw;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          margin-bottom: 0.7rem;
+        }
+        .contact-form {
+          width: 94vw;
+          max-width: 410px;
+          margin: 0 auto;
+          box-sizing: border-box;
+          align-items: center;
+          justify-content: center;
+          display: flex;
+          flex-direction: column;
+        }
+      }
+      /* Hamburger and nav responsive */
+      @media (max-width: 800px) {
+        .nav-links {
+          display: none;
+          position: absolute;
+          flex-direction: column;
+          background: #1100ff;
+          width: 100vw;
+          left: 0;
+          top: 100%;
+          box-shadow: 0 6px 24px #0004;
+          gap: 0;
+          padding: 1.1rem 0 1.2rem 0;
+        }
+        .nav-links.active {
+          display: flex;
+          z-index: 9999;
+        }
+        .nav-links li {
+          margin: 0.7rem 0;
+          text-align: center;
+        }
+        .menu-toggle {
+          display: block;
+        }
+        nav {
+          padding: 0.7rem 1rem;
+        }
+      }
+      @media (max-width: 500px) {
+        main {
+          margin-top: 59px;
+        }
+        .logo img {
+          height: 24px;
+        }
+        .photo-3d-wrap {
+          width: 74px;
+          height: 74px;
+        }
+        .photo-circle {
+          width: 28px;
+          height: 28px;
+        }
+        .text-ring {
+          width: 44px;
+          height: 44px;
+        }
+        .text-ring span {
+          font-size: 0.22rem;
+          transform-origin: 0 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">
+          <img src="public/logo.gif" alt="Logo" />
+        </div>
+        <ul class="nav-links">
+          <li><a href="index2.html">Home</a></li>
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">You Bored?</a></li>
+          <li><a href="#">Register</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+        <button class="menu-toggle" aria-label="Toggle Menu">☰</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="contact-wrap">
+        <!-- RIGHT: 3D PHOTO + RING (shows first on mobile) -->
+        <div class="contact-3d">
+          <div class="photo-3d-wrap">
+            <div class="text-ring" id="textRing"></div>
+            <div class="photo-circle">
+              <img src="public/me.jpg" alt="Your Photo" />
+            </div>
+          </div>
+        </div>
+        <!-- LEFT: FORM (shows second on mobile) -->
+        <form class="contact-form">
+          <div>
+            <label for="name">Name</label>
+            <input
+              required
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Your name"
+            />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input
+              required
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@email.com"
+            />
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea
+              required
+              id="message"
+              name="message"
+              placeholder="Type your message..."
+            ></textarea>
+          </div>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </main>
+    <script>
+      // Nav hamburger toggle
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        menuToggle.textContent = navLinks.classList.contains("active")
+          ? "✕"
+          : "☰";
+      });
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+          menuToggle.textContent = "☰";
+        });
+      });
+
+      // 3D RING ANIMATION - LARGER & MORE SPACED
+      const ringText = "feel free to reach out for any inquiries";
+      const chars = ringText.split("");
+      const textRing = document.getElementById("textRing");
+      const steps = chars.length;
+      const degStep = 360 / steps;
+      textRing.innerHTML = "";
+      chars.forEach((char, i) => {
+        const span = document.createElement("span");
+        span.textContent = char === " " ? "\u00A0" : char; // keep spaces visible
+        // Transform-origin matches CSS above for desktop (160px)
+        span.style.transform = `rotateY(${i * degStep}deg) translateZ(160px)`;
+        textRing.appendChild(span);
+      });
+      let t = 0;
+      function animateRing() {
+        t += 0.14; // slow for readability
+        // rotateX(0deg) = ring is flat, rotateX(90deg) = ring is edge-on
+        textRing.style.transform = `translate(-50%, -50%) rotateY(${t}deg) rotateX(16deg)`;
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+
+      // Prevent form submit (demo)
+      document
+        .querySelector(".contact-form")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          alert("Message sent! (Demo only)");
+        });
+    </script>
+  </body>
+</html>

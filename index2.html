@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parsa McMoody</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        line-height: 1.6;
+        color: #333;
+      }
+
+      /* Header and Navigation */
+      header {
+        background: #0400ff; /* Blue background */
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo img {
+        height: 40px; /* Adjust as needed for your logo */
+        width: auto;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-links li {
+        margin-left: 2rem;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #fff; /* White text for contrast on blue background */
+        font-weight: 500;
+        transition: color 0.3s ease; /* Smooth color transition */
+      }
+
+      .nav-links a:hover {
+        color: #000; /* Black on hover */
+      }
+
+      .menu-toggle {
+        display: none;
+        font-size: 1.5rem;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #fff; /* White for contrast */
+      }
+
+      /* Hero Section */
+      .hero {
+        position: relative;
+        text-align: center;
+        padding: 5rem 2rem;
+        color: #fff;
+        overflow: hidden;
+        z-index: 1; /* Ensure hero is below fixed header */
+      }
+
+      .hero video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 2;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 3;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero p {
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        font-size: 1.2rem;
+      }
+
+      .hero .event-details {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+      }
+
+      .hero .cta-button {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background: #007bff;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+      }
+
+      .hero .cta-button:hover {
+        background: #0056b3;
+      }
+
+      .hero .bubble {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 1rem;
+        margin: 1rem auto;
+        max-width: 200px;
+        border-radius: 10px;
+      }
+
+      /* About Section */
+      .about {
+        position: relative;
+        max-width: 100%;
+        width: 100%;
+        padding: 3rem 0;
+        color: #fff;
+        overflow: hidden;
+      }
+
+      .about video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+      }
+
+      .about::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 2;
+      }
+
+      .about-content {
+        position: relative;
+        z-index: 3;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .about h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .about p {
+        margin-bottom: 1.5rem;
+        font-size: 1.1rem;
+      }
+
+      /* Projects Section */
+      .projects {
+        position: relative;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .projects h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 3;
+        color: #333;
+        padding: 1rem 0;
+      }
+
+      .projects-gallery {
+        display: flex;
+        flex-direction: row;
+        animation: slide 20s linear infinite;
+        width: max-content; /* Allow content to extend beyond viewport for animation */
+      }
+
+      .projects-gallery a {
+        display: block;
+        flex: 0 0 auto;
+      }
+
+      .projects-gallery img {
+        height: 300px;
+        width: auto;
+        object-fit: cover;
+        border: none;
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Gestures Section */
+      .gestures-section {
+        background: #000;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .gestures-content {
+        width: 100%;
+        max-width: 1200px;
+        display: flex;
+        flex-direction: column;
+      }
+      .gestures-top {
+        width: 100%;
+      }
+      .gestures-top p {
+        font-size: 1.5rem;
+        line-height: 2.2rem;
+        font-weight: bold;
+      }
+      .gestures-top .gestures-small {
+        font-size: 1rem;
+        font-weight: normal;
+        margin-top: 0.8rem;
+      }
+
+      .gestures-middle {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        margin: 3rem 0;
+        gap: 1rem;
+      }
+      .gestures-left,
+      .gestures-right {
+        flex: 1;
+      }
+      .gestures-left h2,
+      .gestures-right h2 {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+      }
+
+      /* Bottom block */
+      .gestures-bottom {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        font-size: 1.1rem;
+        width: 100%;
+      }
+
+      @keyframes slide {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      .projects-gallery:hover {
+        animation-play-state: paused; /* Pause animation on hover */
+      }
+
+      /* You Bored Section */
+      .you-bored {
+        position: relative;
+        height: 25rem;
+        overflow: hidden;
+        display: flex;
+      }
+
+      .you-bored img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+      }
+
+      .you-bored::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 2;
+      }
+
+      .you-bored-content {
+        position: absolute;
+        z-index: 4;
+        padding: 2rem;
+        text-align: left;
+      }
+
+      .you-bored h2 {
+        font-size: 3rem;
+        color: #fff;
+        margin-bottom: 1rem;
+      }
+
+      .you-bored-boxes {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        z-index: 3;
+      }
+
+      .you-bored-box {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .you-bored-box span:hover {
+        color: rgb(30, 216, 30);
+      }
+
+      .you-bored-box.listen {
+        border-right: 2px solid #fff;
+      }
+
+      .you-bored-box.play {
+        border-left: 2px solid #fff;
+      }
+
+      .you-bored-box span {
+        font-size: 4rem;
+        font-weight: bold;
+        color: #fff;
+        position: absolute;
+        transition: transform 0.1s linear; /* Smooth animation for scroll */
+      }
+
+      /* Footer Section */
+      footer {
+        position: relative;
+        color: #fff;
+        padding: 3rem 2rem;
+        overflow: hidden;
+      }
+
+      footer video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+      }
+
+      footer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 2;
+      }
+
+      .footer-content {
+        position: relative;
+        z-index: 3;
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .footer-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .footer-content p {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .newsletter form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .newsletter input[type="email"] {
+        padding: 0.5rem;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+      }
+
+      .newsletter button {
+        padding: 0.5rem;
+        background: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .newsletter button:hover {
+        background: #0056b3;
+      }
+
+      .social-links a {
+        color: #fff;
+        text-decoration: none;
+        margin-right: 1rem;
+        font-size: 1.2rem;
+      }
+
+      .social-links a:hover {
+        color: #007bff;
+      }
+
+      .contact p {
+        margin-bottom: 0.5rem;
+      }
+
+      .vertical-text-section {
+        background: #000000;
+        color: #f2f2dc;
+        padding: 5rem 2rem;
+        position: relative;
+        text-align: center;
+      }
+
+      .vertical-text-block {
+        writing-mode: vertical-rl; /* Make the whole block vertical */
+        transform: rotate(180deg); /* Flip it so it reads top-to-bottom */
+        font-size: 2rem;
+        font-weight: bold;
+        line-height: 2.5rem;
+        margin: 0 auto;
+        max-height: 80vh;
+        max-width: fit-content;
+        white-space: normal; /* Allow text to wrap like a paragraph */
+      }
+
+      .vertical-footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 4rem;
+        font-size: 0.9rem;
+        color: #f2f2dc;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .footer-left {
+        text-align: left;
+      }
+
+      .footer-right {
+        text-align: right;
+      }
+
+      /* Overlap Text Section */
+      .overlap-text-section {
+        position: relative;
+        background: #e6e6e6;
+        color: #000;
+        padding: 5rem 2rem;
+        overflow: hidden;
+        min-height: 100vh;
+      }
+
+      /* Big background words */
+      .big-text {
+        position: absolute;
+        font-size: 10vw;
+        font-weight: bold;
+        line-height: 0.9;
+        color: #000;
+        opacity: 0.1; /* faint behind */
+        z-index: 1;
+      }
+
+      .big-text.top-left {
+        top: 2rem;
+        left: 2rem;
+      }
+
+      .big-text.bottom-right {
+        bottom: 2rem;
+        right: 2rem;
+        text-align: right;
+      }
+
+      /* Details on left */
+      .details {
+        position: absolute;
+        top: 5rem;
+        left: 2rem;
+        font-size: 1rem;
+        z-index: 3;
+      }
+
+      /* Featured list in the center */
+      .featured-list {
+        position: relative;
+        z-index: 4;
+        max-width: 600px;
+        margin: 0 auto;
+        padding-top: 10rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      /* Highlight effect */
+      .highlight {
+        background: #d5ff00;
+        padding: 0.1rem 0.3rem;
+        display: inline-block;
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+
+      @media (max-width: 900px) {
+  .gestures-middle {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .gestures-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .gestures-content { padding: 0 1rem; }
+  .gestures-top p { font-size: 1.1rem; }
+}
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .nav-links {
+          /* as you already have */
+          display: none;
+          flex-direction: column;
+          width: 100%;
+          position: absolute;
+          top: 60px;
+          left: 0;
+          background: #007bff;
+        }
+
+        .nav-links.active {
+          display: flex;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .about h2 {
+          font-size: 2rem;
+        }
+
+        .about p {
+          font-size: 1rem;
+        }
+
+        .about-content {
+          padding: 0 1rem;
+        }
+
+        .projects h2 {
+          font-size: 1.5rem;
+        }
+
+        .projects-gallery img {
+          height: 200px; /* Smaller images on mobile */
+        }
+
+        .you-bored h2 {
+          font-size: 2rem;
+        }
+
+        .you-bored-box span {
+          font-size: 2.5rem;
+        }
+
+        .footer-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .newsletter form {
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">
+          <img src="public/logo.gif" alt="DesignThinkers 2025 Logo" />
+        </div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+        </ul>
+        <button class="menu-toggle">☰</button>
+      </nav>
+    </header>
+
+    <section id="home" class="hero">
+      <video autoplay muted loop playsinline>
+        <source src="public/hero-media.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="hero-content">
+        <h1>Design is a force.</h1>
+        <div class="event-details">
+          <p>Meridian Hall, Toronto ON</p>
+          <p>October 01 – 02, 2025</p>
+        </div>
+        <p>
+          One that shapes how we see the world. With every choice, we hold the
+          power to break barriers, challenge convention, and shift perspectives.
+          Through always moving, morphing, adapting and evolving, we’re not just
+          embracing shift in our industry, we’re here to shape it. Welcome to
+          DesignThinkers 2025. Shift is about to go down.
+        </p>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <video autoplay muted loop playsinline>
+        <source src="public/about-media.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="about-content">
+        <h2>About the RGD</h2>
+        <p>
+          The Association of Registered Graphic Designers (RGD) is Canada’s
+          largest professional association for graphic design professionals,
+          with 4,400 members including firm owners, freelancers, managers,
+          in-house designers, educators, and students. Our mission is to elevate
+          the profession by fostering excellence and advocating for the
+          transformative power of design.
+        </p>
+        <p>
+          Through the RGD, Canadian designers exchange ideas, educate and
+          inspire, set professional standards, and build a strong, supportive
+          community dedicated to advocating for the value of design. Our vision
+          is for a graphic design profession that is broadly valued for its
+          contribution to life, commerce, and society.
+        </p>
+        <p>
+          Founded with a commitment to advancing the field, RGD provides a
+          platform for professional development through workshops, webinars, and
+          certifications. We host events like DesignThinkers to bring together
+          creative minds, encouraging collaboration and innovation that push the
+          boundaries of what design can achieve.
+        </p>
+        <p>
+          Our community thrives on diversity, encompassing a wide range of
+          design disciplines from branding to digital media. By connecting
+          designers across Canada and beyond, we cultivate a network that
+          supports career growth, shares resources, and champions ethical
+          practices in design.
+        </p>
+        <p>
+          RGD also plays a pivotal role in shaping industry standards, offering
+          accreditation programs that recognize excellence and ensure designers
+          meet high professional benchmarks. We believe that well-designed
+          solutions can solve complex problems, enhance user experiences, and
+          drive positive change in society.
+        </p>
+        <p>
+          Join us at DesignThinkers 2025 to experience the energy of our
+          community, learn from industry leaders, and contribute to the future
+          of graphic design. Together, we’re not just designing visuals—we’re
+          designing a better world.
+        </p>
+      </div>
+    </section>
+
+    <section class="gestures-section">
+      <div class="gestures-content">
+        <div class="gestures-top">
+          <p style="margin-top: 150px;">
+            SWETLANA HEGER/JONAS DAHLBERG<br />
+            NICOLE SIX &amp; PAUL PETRITSCH<br />
+            BARBARA HOLUB &amp; PAUL RAJAKOVICS
+          </p>
+          <p class="gestures-small">
+            Šárka Zahálková, Tamara Moyzes, Tomáš Moravec, Matěj Hájek, Epos
+            257, Matouš Lipus,<br />
+            Tereza Vernerová Volná, Martin Zet, Filip Hauser
+          </p>
+        </div>
+        <div class="gestures-middle">
+          <div class="gestures-left">
+            <h2>GESTA<br />EMANCIPACE</h2>
+            <p>
+              Doktorandské sympozium<br />k otázkám umění<br />ve veřejném
+              prostoru
+            </p>
+          </div>
+          <div class="gestures-right">
+            <h2>GESTURES OF<br />EMANCIPATION</h2>
+            <p>
+              Doctoral Symposium<br />on Questions of Art<br />in Public Space
+              Location
+            </p>
+          </div>
+        </div>
+        <div class="gestures-bottom">
+          <p>8–11 11 2021</p>
+          <p>
+            avu<br />
+            Academy of Fine Arts, Prague<br />
+            (auditorium, 2nd floor,) U Akademie 4, Prague 7
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="vertical-text-section">
+      <div class="vertical-text-block">
+        [DAN FLAVIN] [DAVID ZWIRNER] [FEBRUARY 21 – APRIL 14] [IN DAYLIGHT OR
+        COOL WHITE]
+      </div>
+
+      <div class="vertical-footer">
+        <div class="footer-left">
+          DAN FLAVIN<br />
+          in daylight or cool white
+        </div>
+        <div class="footer-right">
+          David Zwirner Gallery<br />
+          537 West 20th Street<br />
+          www.davidzwirner.com
+        </div>
+      </div>
+    </section>
+
+        <section id="you-bored" class="you-bored">
+      <img src="public/play.png" alt="You Bored Background" />
+      <div class="you-bored-content">
+        <h2>Bored?</h2>
+      </div>
+      <div class="you-bored-boxes">
+        <div class="you-bored-box listen">
+            <a href="https://tune-app-swart.vercel.app/" target="_blank">
+              <span>Listen</span>
+            </a>
+        </div>
+        <div class="you-bored-box play">
+            <a href="https://snake-game-seven-lovat.vercel.app/" target="_blank">
+          <span>Play</span>
+          </a> 
+        </div>
+      </div>
+    </section>
+
+    <section class="overlap-text-section">
+      <!-- Big background words -->
+      <div class="big-text top-left">SEMI<br />PERNENT</div>
+      <div class="big-text bottom-right">2023<br />AOTEAROA</div>
+
+      <!-- Small details on left -->
+      <div class="details">
+        <p>Festival of Creativity<br />and Design</p>
+        <p>St James Theatre<br />08 — 10 November</p>
+      </div>
+
+      <!-- Featured names -->
+      <div class="featured-list">
+        <span class="highlight">Alexandra Popova</span>
+        <span class="highlight">Ben Grandgenett</span>
+        <span class="highlight">Constantine Gavrykov</span>
+        <span class="highlight">Emma Lewisham</span>
+        <span class="highlight">Eva Kruse</span>
+        <span class="highlight">James Ford</span>
+        <span class="highlight">Justin Kamine</span>
+        <span class="highlight">Leyla Acaroglu</span>
+        <span class="highlight">Maru Nihoniho</span>
+      </div>
+    </section>
+
+    <footer>
+      <video autoplay muted loop playsinline>
+        <source src="public/footer-media.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="footer-content">
+        <div class="newsletter">
+          <h3>Follow Along</h3>
+          <p>
+            Keep tabs on everything there is to come for this year’s conference.
+          </p>
+          <form>
+            <input
+              type="email"
+              placeholder="Enter your email"
+              aria-label="Email for newsletter"
+            />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="social-links">
+          <h3>Connect With Us</h3>
+          <p>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+          </p>
+        </div>
+        <div class="contact">
+          <h3>Contact</h3>
+          <p>DesignThinkers</p>
+          <p>Meridian Hall, Toronto ON</p>
+          <p>Email: info@designthinkers.com</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile Menu Toggle
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        menuToggle.textContent = navLinks.classList.contains("active")
+          ? "✕"
+          : "☰";
+      });
+
+      // Smooth Scrolling for Navigation Links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute("href").substring(1);
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: "smooth",
+            });
+          }
+          // Close mobile menu if open
+          if (navLinks.classList.contains("active")) {
+            navLinks.classList.remove("active");
+            menuToggle.textContent = "☰";
+          }
+        });
+      });
+
+      // Scroll Animation for You Bored Boxes
+      const listenBox = document.querySelector(".you-bored-box.listen span");
+      const playBox = document.querySelector(".you-bored-box.play span");
+      let lastScrollTop = 0;
+
+      window.addEventListener("scroll", () => {
+        const youBoredSection = document.querySelector(".you-bored");
+        const sectionRect = youBoredSection.getBoundingClientRect();
+        const sectionHeight = sectionRect.height;
+        const scrollTop =
+          window.pageYOffset || document.documentElement.scrollTop;
+        const scrollDirection = scrollTop > lastScrollTop ? "down" : "up";
+        lastScrollTop = scrollTop;
+
+        if (sectionRect.top < window.innerHeight && sectionRect.bottom > 0) {
+          // Calculate position for Listen (top to bottom)
+          let listenPosition = parseFloat(
+            listenBox.style.transform
+              .replace("translateY(", "")
+              .replace("%)", "") || 0
+          );
+          if (scrollDirection === "down") {
+            listenPosition += 3; // Move down faster
+            if (listenPosition > 100) listenPosition = -100; // Reset to top
+          } else {
+            listenPosition -= 3; // Move up faster
+            if (listenPosition < -100) listenPosition = 100; // Reset to bottom
+          }
+          listenBox.style.transform = `translateY(${listenPosition}%)`;
+
+          // Calculate position for Play (bottom to top)
+          let playPosition = parseFloat(
+            playBox.style.transform
+              .replace("translateY(", "")
+              .replace("%)", "") || 0
+          );
+          if (scrollDirection === "down") {
+            playPosition -= 3; // Move up faster
+            if (playPosition < -100) playPosition = 100; // Reset to bottom
+          } else {
+            playPosition += 3; // Move down faster
+            if (playPosition > 100) playPosition = -100; // Reset to top
+          }
+          playBox.style.transform = `translateY(${playPosition}%)`;
+        }
+      });
+    </script>
+  </body>
+</html>
